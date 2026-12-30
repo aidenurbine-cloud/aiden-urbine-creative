@@ -3,24 +3,39 @@
 import { useState } from "react";
 import Photo from "@/components/Photo";
 import { EMAIL, INSTAGRAM, favorites } from "@/lib/projects";
+import { send, mailto } from "@/lib/send";
 
 // the truck and camper on the gravel bar
 const PHOTO = favorites[2];
 
-// opens the mail app, no backend
+// sends straight to my inbox. if the email service isn't set up, opens the mail app instead.
 export default function ContactClient() {
-  const [sent, setSent] = useState(false);
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "mailapp" | "error">("idle");
+  const [error, setError] = useState("");
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const brand = String(f.get("brand") || "").trim();
-    const subject = encodeURIComponent(`Project inquiry: ${f.get("type")}${brand ? ` for ${brand}` : ""}`);
-    const body = encodeURIComponent(
-      `Name: ${f.get("name")}\nBrand: ${brand || "-"}\nEmail: ${f.get("email")}\n\nWhat kind of work: ${f.get("type")}\nBudget: ${f.get("budget")}\n\n${f.get("message")}`
-    );
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-    setSent(true);
+    const form = e.currentTarget;
+    const f = Object.fromEntries(new FormData(form));
+    setState("sending");
+    const r = await send({ kind: "contact", ...f });
+    if (r.ok) {
+      setState("sent");
+      form.reset();
+      return;
+    }
+    if (r.fallback) {
+      const brand = String(f.brand || "").trim();
+      window.location.href = mailto(
+        EMAIL,
+        `Project inquiry: ${f.type}${brand ? ` for ${brand}` : ""}`,
+        `Name: ${f.name}\nBrand: ${brand || "-"}\nEmail: ${f.email}\n\nWhat kind of work: ${f.type}\nBudget: ${f.budget}\n\n${f.message}`
+      );
+      setState("mailapp");
+      return;
+    }
+    setError(r.error || "That didn't go through. Email me instead.");
+    setState("error");
   };
 
   return (
@@ -78,15 +93,21 @@ export default function ContactClient() {
               <option>$10K+</option>
             </select>
           </label>
+          <label className="hp" aria-hidden="true">
+            <span>Website</span>
+            <input name="website" tabIndex={-1} autoComplete="off" />
+          </label>
           <label className="full">
             <span>What are we making?</span>
             <textarea name="message" rows={4} required />
           </label>
           <div className="ct-send">
-            <button type="submit" className="ct-btn">
-              Send it
+            <button type="submit" className="ct-btn" disabled={state === "sending"}>
+              {state === "sending" ? "Sending" : "Send it"}
             </button>
-            {sent && <p className="ct-ok">Your mail app should be open. Talk soon.</p>}
+            {state === "sent" && <p className="ct-ok">Got it. I&apos;ll get back to you soon.</p>}
+            {state === "mailapp" && <p className="ct-ok">Your mail app should be open. Talk soon.</p>}
+            {state === "error" && <p className="ct-ok is-bad">{error}</p>}
           </div>
         </form>
       </div>

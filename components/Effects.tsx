@@ -27,9 +27,9 @@ function fit(el: HTMLElement, pad = 0.99) {
 export default function Effects() {
   const path = usePathname();
 
-  // big type that fills the width (home name + footer)
+  // big type that fills the width (home name)
   useEffect(() => {
-    const run = () => document.querySelectorAll<HTMLElement>(".fit, .fit-mark").forEach((el) => fit(el, el.classList.contains("fit-mark") ? 0.98 : 0.99));
+    const run = () => document.querySelectorAll<HTMLElement>(".fit").forEach((el) => fit(el));
     run();
     document.fonts?.ready.then(run);
     window.addEventListener("resize", run);

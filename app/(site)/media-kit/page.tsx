@@ -1,4 +1,4 @@
-import Link from "next/link";
+import RateCardForm from "@/components/RateCardForm";
 import {
   PULLED, KIT_TOTALS, PLATFORMS, PROOF, GENDER_MEN, AGES, COUNTRIES, CITIES, BRANDS, MAKES,
 } from "@/lib/stats";
@@ -133,20 +133,7 @@ export default function MediaKit() {
         </tbody>
       </table>
 
-      <div className="ask">
-        <div>
-          <h3>Rates and packages</h3>
-          <p>Monthly packages and one-off shoots. Tell me what you&apos;re launching and I&apos;ll send the rate card.</p>
-        </div>
-        <Link className="btn-solid" href="/contact">
-          Get the rate card
-        </Link>
-      </div>
-      <p className="kit-note">
-        Pulled from the platforms on {PULLED}. Instagram and Facebook cover Nov 30 to Dec 29. Reach is added across the
-        two, so someone who saw both counts twice. Audience is Instagram followers. TikTok and YouTube are follower and
-        view totals.
-      </p>
+      <RateCardForm />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Stamp from "./Stamp";
+import Signup from "./Signup";
 import { EMAIL, INSTAGRAM } from "@/lib/projects";
 import { FIELD_GRADES_1, hasFree } from "@/lib/shop";
 
@@ -43,7 +44,7 @@ export default function Footer() {
           </p>
         </div>
       </div>
-      <div className="bigmark fit-mark">Aiden Urbine</div>
+      <Signup />
       <div className="foot-legal">
         <span>
           © {new Date().getFullYear()} Aiden Urbine Creative <span className="sep">·</span> <Link href="/privacy">Privacy</Link>

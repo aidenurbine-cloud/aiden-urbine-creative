@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Stamp from "./Stamp";
 import { projects, photoCategories, INSTAGRAM } from "@/lib/projects";
 
 export default function Sidebar() {
@@ -19,9 +18,6 @@ export default function Sidebar() {
         <Link href="/" className="wordmark">
           <span>Aiden</span> <span>Urbine</span>
         </Link>
-        <span className="mini" aria-hidden="true">
-          <Stamp id="ring-mini" />
-        </span>
         <button type="button" className="menu-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
           {open ? "close" : "menu"}
         </button>
@@ -112,9 +108,6 @@ export default function Sidebar() {
             Work with me
           </Link>
 
-          <Link href="/about" className="stamp" aria-label="About">
-            <Stamp id="ring-side" />
-          </Link>
         </nav>
       </div>
     </aside>
