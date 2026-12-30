@@ -25,7 +25,7 @@ export default async function VideoGroupPage({ params }: { params: Promise<{ slu
     <>
       <header className="page-head is-centered">
         <Link href="/video" className="page-up">
-          ← Video
+          Back to Video
         </Link>
         <h1 className="page-title">{g.name}</h1>
       </header>

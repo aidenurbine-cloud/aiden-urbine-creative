@@ -15,6 +15,7 @@ const ratio = (p: PhotoType) => p.w / p.h;
 const DESKTOP = [1.8, 2.4, 1.6, 2.1];
 const MAX = 4; // never more than four photos in a row
 const PHONE = [1.3];
+const WIDE = [2.6, 3.1, 2.4, 2.9]; // full-width rows run taller
 
 function rows(items: FeedItem[], targets: number[]) {
   const out: number[][] = [];
@@ -65,7 +66,17 @@ function usePhone() {
   return phone;
 }
 
-export default function Feed({ items, priority = 1 }: { items: FeedItem[]; priority?: number }) {
+export default function Feed({
+  items,
+  priority = 1,
+  wide = false,
+  where,
+}: {
+  items: FeedItem[];
+  priority?: number;
+  wide?: boolean; // edge to edge with tight gaps (home page favorites)
+  where?: string; // shown under each frame, after the frame number
+}) {
   const [open, setOpen] = useState<number | null>(null);
   const touchX = useRef<number | null>(null);
   const phone = usePhone();
@@ -89,40 +100,45 @@ export default function Feed({ items, priority = 1 }: { items: FeedItem[]; prior
   }, [open, go]);
 
   const cur = open === null ? null : items[open];
-  const grouped = rows(items, phone ? PHONE : DESKTOP);
+  const grouped = rows(items, phone ? PHONE : wide ? WIDE : DESKTOP);
+  const total = String(n).padStart(2, "0");
 
   return (
     <>
-      <div className="grid">
+      <div className={`grid${wide ? " is-wide" : ""}`}>
         {grouped.map((r, k) => {
-          const total = r.reduce((a, i) => a + ratio(items[i]), 0);
+          const sum = r.reduce((a, i) => a + ratio(items[i]), 0);
           // don't stretch a short last row
-          const last = k === grouped.length - 1 && total < (phone ? 1 : 1.8);
+          const last = k === grouped.length - 1 && sum < (phone ? 1 : wide ? 2.2 : 1.8);
           return (
             <div key={r[0]} className={`grid-row${last ? " is-last" : ""}`}>
               {r.map((i) => {
                 const it = items[i];
-                const share = ratio(it) / total;
+                const share = ratio(it) / sum;
                 return (
-                  <button
-                    key={i}
-                    type="button"
-                    className="grid-cell"
-                    style={{ flex: `${ratio(it)} 1 0` }}
-                    onClick={() => setOpen(i)}
-                    aria-label={`View ${it.alt} full screen`}
-                  >
-                    {it.type === "video" ? (
-                      <VideoTile video={it} />
-                    ) : (
-                      <Photo
-                        photo={it}
-                        alt={it.alt}
-                        sizes={`(min-width: 900px) ${Math.ceil(share * 75)}vw, ${Math.ceil(share * 100)}vw`}
-                        priority={i < priority}
-                      />
-                    )}
-                  </button>
+                  <div key={i} className="grid-fig" style={{ flex: `${ratio(it)} 1 0` }}>
+                    <button
+                      type="button"
+                      className="grid-cell"
+                      onClick={() => setOpen(i)}
+                      aria-label={`View ${it.alt} full screen`}
+                    >
+                      {it.type === "video" ? (
+                        <VideoTile video={it} />
+                      ) : (
+                        <Photo
+                          photo={it}
+                          alt={it.alt}
+                          sizes={`(min-width: 900px) ${Math.ceil(share * (wide ? 80 : 75))}vw, ${Math.ceil(share * 100)}vw`}
+                          priority={i < priority}
+                        />
+                      )}
+                    </button>
+                    <div className="cap" aria-hidden="true">
+                      <span>{`Fr. ${String(i + 1).padStart(2, "0")} / ${total}`}</span>
+                      <span>{where ?? ""}</span>
+                    </div>
+                  </div>
                 );
               })}
             </div>
@@ -163,14 +179,14 @@ export default function Feed({ items, priority = 1 }: { items: FeedItem[]; prior
           </div>
           <div className="viewer-bar" onClick={(e) => e.stopPropagation()}>
             <span>
-              {cur.caption && cur.href && <Link href={cur.href}>{cur.caption} →</Link>}
+              {cur.caption && cur.href && <Link href={cur.href}>{cur.caption}</Link>}
             </span>
             <span className="viewer-ctrls">
               <button type="button" onClick={() => go(-1)} aria-label="Previous photo">
-                ←
+                prev
               </button>
               <button type="button" onClick={() => go(1)} aria-label="Next photo">
-                →
+                next
               </button>
               <button type="button" onClick={() => setOpen(null)}>
                 close

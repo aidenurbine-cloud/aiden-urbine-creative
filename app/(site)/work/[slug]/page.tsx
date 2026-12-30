@@ -30,6 +30,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const i = projects.indexOf(p);
   const next = projects[(i + 1) % projects.length];
   const items = p.images.map((img, k) => ({ ...img, alt: `${p.name}, photo ${k + 1}` }));
+  const picks = (p.picks ?? []).map((img, k) => ({ ...img, alt: `${p.name}, photo ${k + 1}` }));
 
   return (
     <>
@@ -39,19 +40,27 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <p className="page-meta">
           {p.tag}, {p.location}
         </p>
+        {p.coord && <p className="coord">{p.coord}</p>}
+        <p className="hand">{p.hand}</p>
       </header>
-      {p.youtube && <YouTube id={p.youtube} title={p.desc || p.name} />}
+      {p.youtube && (
+        <div className="proj-film">
+          <YouTube id={p.youtube} title={p.desc || p.name} />
+        </div>
+      )}
+      {p.picks && <Feed items={picks} where={p.location} priority={2} />}
       {p.categories ? (
         <>
+          {p.picks && <h2 className="proj-more">Every shoot</h2>}
           <CategoryNav p={p} />
           <Covers entries={coversFor(p)} />
         </>
       ) : items.length ? (
-        <Feed items={items} />
+        <Feed items={items} where={p.location} />
       ) : null}
       <nav className="next" aria-label="Next project">
         <Link href={`/work/${next.slug}`} className="next-link">
-          {next.name} →
+          Next: {next.name}
         </Link>
       </nav>
     </>

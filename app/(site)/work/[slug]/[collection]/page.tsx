@@ -40,7 +40,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
     <>
       <header className="page-head is-centered">
         <Link href={video ? `/video/${p.slug}` : `/work/${p.slug}`} className="page-up">
-          ← {video ? VIDEO_NAME(p) : p.name}
+          Back to {video ? VIDEO_NAME(p) : p.name}
         </Link>
         <h1 className="page-title">{c.name}</h1>
         {c.desc && <p className="page-desc">{c.desc}</p>}
@@ -53,7 +53,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
             All {p.name}
           </Link>
           <Link href={`/work/${p.slug}/${next.slug}`} className="next-link">
-            {next.name} →
+            Next: {next.name}
           </Link>
         </nav>
       )}

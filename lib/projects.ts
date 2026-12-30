@@ -19,11 +19,32 @@ export type Project = {
   images: Photo[];
   categories?: Category[];
   youtube?: string; // video id, shown as an embed instead of a gallery
+  hand: string; // short hand-lettered line under the title, in my words
+  coord?: string; // where it was shot, shown small under the title
+  picks?: Photo[]; // the frames that lead the project page
 };
 
 const RAW: Project[] = [
   {
+    slug: "kfs",
+    name: "Knowledge From Storms",
+    client: "John Barklow",
+    tag: "Video",
+    location: "Book trailer",
+    desc: "A book trailer for my friend John Barklow's Knowledge From Storms. Shot and edited by me.",
+    hand: "For John Barklow.",
+    youtube: "mCDqOHVNO3Q",
+    feature: [{ src: "/images/kfs/poster.jpg", w: 1280, h: 720, c: "#555748" }],
+    images: [],
+  },
+  {
     slug: "mkc",
+    hand: "Three years and counting.",
+    coord: "46.87° N, 113.99° W",
+    picks: [
+      { src: "/images/mkc/field-work/mkc-x-maria-lovely/001-00-cover-maria-lovely-467.jpg", w: 2000, h: 3000, c: "#87857b" },
+      { src: "/images/mkc/culinary/001-01-26.jpg", w: 3000, h: 2001, c: "#352c16" },
+    ],
     name: "Montana Knife Co.",
     client: "Montana Knife Co.",
     tag: "Photo + Video",
@@ -65,6 +86,7 @@ const RAW: Project[] = [
   },
   {
     slug: "rough-country",
+    hand: "My truck is my homebase.",
     name: "Rough Country",
     client: "Rough Country",
     tag: "Photo + Video",
@@ -92,7 +114,32 @@ const RAW: Project[] = [
     ],
   },
   {
+    slug: "immersion-research",
+    hand: "Huck sesh at the Elk River.",
+    coord: "49.50° N, 115.06° W",
+    name: "Immersion Research",
+    client: "Immersion Research",
+    tag: "Photo + Video",
+    location: "Montana",
+    desc: "Huck sesh at the Elk River, and the camo Old Man Hat out shooting clays above Missoula.",
+    youtube: "M1gJ6HImOgE",
+    feature: [{ src: "/images/immersion-research/cover.jpg", w: 1280, h: 720, c: "#595849" }],
+    images: [
+      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-1.jpg", w: 2000, h: 3000, c: "#625540" },
+      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-6.jpg", w: 2000, h: 3000, c: "#675c49" },
+      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-44.jpg", w: 2000, h: 3000, c: "#584928" },
+      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-10.jpg", w: 2000, h: 3000, c: "#777674" },
+      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-23.jpg", w: 2000, h: 3000, c: "#8f8d83" },
+      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-28.jpg", w: 2000, h: 3000, c: "#c7c7c2" },
+      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-31.jpg", w: 2000, h: 3000, c: "#949792" },
+      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-48.jpg", w: 2000, h: 3000, c: "#b3afa0" },
+      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-54.jpg", w: 3000, h: 2000, c: "#7a7565" },
+    ],
+  },
+  {
     slug: "badfish",
+    hand: "On the Arkansas River.",
+    coord: "38.53° N, 105.99° W",
     name: "Badfish SUP",
     client: "Badfish SUP",
     tag: "Photo",
@@ -117,6 +164,8 @@ const RAW: Project[] = [
   },
   {
     slug: "marin-moto-ranch",
+    hand: "Built for the brand launch.",
+    coord: "38.05° N, 122.75° W",
     name: "Marin Moto Ranch",
     client: "Marin Moto Ranch",
     tag: "Photo + Video",
@@ -136,28 +185,8 @@ const RAW: Project[] = [
     ],
   },
   {
-    slug: "immersion-research",
-    name: "Immersion Research",
-    client: "Immersion Research",
-    tag: "Photo + Video",
-    location: "Montana",
-    desc: "Huck sesh at the Elk River, and the camo Old Man Hat out shooting clays above Missoula.",
-    youtube: "M1gJ6HImOgE",
-    feature: [{ src: "/images/immersion-research/cover.jpg", w: 1280, h: 720, c: "#595849" }],
-    images: [
-      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-1.jpg", w: 2000, h: 3000, c: "#625540" },
-      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-6.jpg", w: 2000, h: 3000, c: "#675c49" },
-      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-44.jpg", w: 2000, h: 3000, c: "#584928" },
-      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-10.jpg", w: 2000, h: 3000, c: "#777674" },
-      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-23.jpg", w: 2000, h: 3000, c: "#8f8d83" },
-      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-28.jpg", w: 2000, h: 3000, c: "#c7c7c2" },
-      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-31.jpg", w: 2000, h: 3000, c: "#949792" },
-      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-48.jpg", w: 2000, h: 3000, c: "#b3afa0" },
-      { src: "/images/immersion-research/ALU-IR%20OLD%20MAN%20HAT-CAMO-54.jpg", w: 3000, h: 2000, c: "#7a7565" },
-    ],
-  },
-  {
     slug: "personal",
+    hand: "The work I do for myself.",
     name: "Personal",
     client: "Aiden Urbine",
     tag: "Photo",

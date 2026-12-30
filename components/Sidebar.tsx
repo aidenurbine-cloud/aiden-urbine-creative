@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { projects, photoCategories, videoGroups, EMAIL, INSTAGRAM } from "@/lib/projects";
-import { FIELD_GRADES_1, hasFree } from "@/lib/shop";
-
+import Stamp from "./Stamp";
+import { projects, photoCategories, INSTAGRAM } from "@/lib/projects";
 
 export default function Sidebar() {
   const path = usePathname();
@@ -13,16 +12,6 @@ export default function Sidebar() {
   useEffect(() => setOpen(false), [path]);
 
   const here = (href: string) => (path === href ? " is-here" : "");
-  // personal goes last in the photo list. a project with a gallery shows under photo even
-  // if it also has a video (Immersion Research); projects with only a video live under video.
-  const photo = [
-    ...projects.filter((p) => p.slug !== "personal" && p.images.length),
-    projects.find((p) => p.slug === "personal")!,
-  ];
-  const videos = videoGroups();
-  const inGroup = (g: (typeof videos)[number]) =>
-    path === g.href || path.startsWith(g.href + "/") || g.cats.some((c) => path === c.href || path.startsWith(c.href + "/"));
-  const isVideoPath = videos.some((g) => !g.youtube && inGroup(g));
 
   return (
     <aside className={`side${open ? " is-open" : ""}`}>
@@ -30,6 +19,9 @@ export default function Sidebar() {
         <Link href="/" className="wordmark">
           <span>Aiden</span> <span>Urbine</span>
         </Link>
+        <span className="mini" aria-hidden="true">
+          <Stamp id="ring-mini" />
+        </span>
         <button type="button" className="menu-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
           {open ? "close" : "menu"}
         </button>
@@ -41,20 +33,21 @@ export default function Sidebar() {
         <nav aria-label="Main">
           <section className="nav-sec">
             <Link href="/" className={`nav-h${here("/")}`}>
-              Photo
+              Work
             </Link>
             <ul className="nav-list">
-              {photo.map((p) => {
+              {projects.map((p) => {
                 const base = `/work/${p.slug}`;
-                const inside = !isVideoPath && (path === base || path.startsWith(base + "/"));
+                const inside = path === base || path.startsWith(base + "/");
+                const cats = photoCategories(p);
                 return (
                   <li key={p.slug}>
                     <Link href={base} className={`w${here(base) || (inside ? " is-open" : "")}`}>
-                      {p.slug === "personal" ? "Personal" : p.name}
+                      {p.name}
                     </Link>
-                    {inside && photoCategories(p).length > 0 && (
+                    {inside && cats.length > 0 && (
                       <ul className="work-sub">
-                        {photoCategories(p).map((c) => {
+                        {cats.map((c) => {
                           const cat = `${base}/${c.slug}`;
                           const inCat = path === cat || path.startsWith(cat + "/");
                           return (
@@ -85,29 +78,15 @@ export default function Sidebar() {
           </section>
 
           <section className="nav-sec">
-            <Link href="/video" className={`nav-h${here("/video")}`}>
+            <Link href="/video" className={`nav-h${path.startsWith("/video") ? " is-here" : ""}`}>
               Video
             </Link>
-            <ul className="nav-list">
-              {videos.map((g) => (
-                <li key={g.href}>
-                  <Link href={g.href} className={`w${here(g.href) || (inGroup(g) ? " is-open" : "")}`}>
-                    {g.name}
-                  </Link>
-                  {inGroup(g) && g.cats.length > 0 && (
-                    <ul className="work-sub">
-                      {g.cats.map((c) => (
-                        <li key={c.href}>
-                          <Link href={c.href} className={`w${here(c.href)}`}>
-                            {c.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ul>
+          </section>
+
+          <section className="nav-sec">
+            <Link href="/media-kit" className={`nav-h${here("/media-kit")}`}>
+              Media kit
+            </Link>
           </section>
 
           <section className="nav-sec">
@@ -122,34 +101,20 @@ export default function Sidebar() {
             </Link>
             <ul className="nav-list">
               <li>
-                <Link href="/contact" className={`w${here("/contact")}`}>
-                  Contact
-                </Link>
-              </li>
-              <li>
                 <a className="w" href={`https://instagram.com/${INSTAGRAM}`} target="_blank" rel="noopener noreferrer">
                   Instagram
-                </a>
-              </li>
-              <li>
-                <a className="w" href={`mailto:${EMAIL}`}>
-                  Email
                 </a>
               </li>
             </ul>
           </section>
 
-          <p className="side-legal">
-            © {new Date().getFullYear()} Aiden Urbine
-            <br />
-            {hasFree(FIELD_GRADES_1) && (
-              <>
-                <Link href="/free-lut">Free LUT</Link>
-                <br />
-              </>
-            )}
-            <Link href="/privacy">Privacy</Link>
-          </p>
+          <Link href="/contact" className={`hire${here("/contact")}`}>
+            Work with me
+          </Link>
+
+          <Link href="/about" className="stamp" aria-label="About">
+            <Stamp id="ring-side" />
+          </Link>
         </nav>
       </div>
     </aside>

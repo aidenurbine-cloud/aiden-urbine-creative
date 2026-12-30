@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Instrument_Sans } from "next/font/google";
+import { Instrument_Sans, DM_Mono } from "next/font/google";
 import "./globals.css";
 
 const display = localFont({
@@ -12,6 +12,11 @@ const sans = Instrument_Sans({
   subsets: ["latin"],
   style: ["normal", "italic"],
   variable: "--f-sans",
+});
+const mono = DM_Mono({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--f-mono",
 });
 
 const DESCRIPTION =
@@ -41,7 +46,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

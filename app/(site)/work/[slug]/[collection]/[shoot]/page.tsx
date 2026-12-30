@@ -37,7 +37,7 @@ export default async function ShootPage({ params }: { params: Promise<Params> })
     <>
       <header className="page-head is-centered">
         <Link href={`/work/${p.slug}/${c.slug}`} className="page-up">
-          ← {c.name}
+          Back to {c.name}
         </Link>
         <h1 className="page-title">{s.name}</h1>
         {s.desc && <p className="page-desc">{s.desc}</p>}
@@ -49,7 +49,7 @@ export default async function ShootPage({ params }: { params: Promise<Params> })
         </Link>
         {c.shoots.length > 1 && (
           <Link href={`/work/${p.slug}/${c.slug}/${next.slug}`} className="next-link">
-            {next.name} →
+            Next: {next.name}
           </Link>
         )}
       </nav>

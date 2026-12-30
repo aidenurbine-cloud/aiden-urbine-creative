@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
+// full-bleed reel across the top of the home page, above the sidebar.
 // bump when the banner file changes so browsers grab the new one
 const V = "4";
 
@@ -27,7 +28,7 @@ export default function Banner() {
 
   if (path !== "/") return null;
   return (
-    <div className="banner">
+    <div className="hero">
       <video ref={ref} src={`/video/banner.mp4?v=${V}`} poster={`/video/banner.jpg?v=${V}`} autoPlay muted loop playsInline preload="auto" aria-label="Aiden Urbine Creative reel" />
     </div>
   );
