@@ -5,8 +5,9 @@ import { EMAIL } from "@/lib/projects";
 import { send, mailto } from "@/lib/send";
 import { RATE_TYPES } from "@/lib/ratecard-types";
 
-// brands ask for the rate card here. it emails them the card (once prices are filled in
-// in lib/ratecard.ts) and pings me either way.
+// brands ask for the rate card here. the server emails them the card (prices live in
+// lib/ratecard.ts and never ship to the browser), saves them to my Resend contacts for
+// follow-ups, and pings me.
 export default function RateCardForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "queued" | "mailapp" | "error">("idle");
   const [error, setError] = useState("");
