@@ -1,5 +1,6 @@
-// the rate card. "price" is what shows on the media kit page and in the email brands get
-// when they ask for it. these are starting prices: usage rights, exclusivity and travel
+// the rate card. server only: never import this from a "use client" file, or the prices
+// end up in the site's public javascript. brands only get these by email, after they ask
+// with their email on the media kit page. these are starting prices: usage rights, exclusivity and travel
 // get quoted per project.
 
 export type Rate = { name: string; what: string; price: string };
