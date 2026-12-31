@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { EMAIL } from "@/lib/projects";
-import { RATES, RATE_NOTES, rateCardReady } from "@/lib/ratecard";
+import { RATES, RATE_NOTES, RATE_DISCLAIMER, rateCardReady } from "@/lib/ratecard";
 
 // one endpoint for every form on the site: contact, rate card requests, email signup.
 // needs RESEND_API_KEY in the Vercel project's environment variables, and aidenurbine.com
@@ -65,7 +65,9 @@ function rateCardText(name: string) {
   const first = name.split(" ")[0] || "there";
   const lines = RATES.map((r) => `${r.name}: ${r.price}\n${r.what}`).join("\n\n");
   const notes = RATE_NOTES.length ? `\n\n${RATE_NOTES.join("\n")}` : "";
-  return `Hey ${first},\n\nThanks for asking. Here's what I charge right now.\n\n${lines}${notes}\n\nJust reply to this email with what you're working on and we can figure out what fits.\n\nAiden\naidenurbine.com`;
+  const bar = "=".repeat(48);
+  const disclaimer = `${bar}\n${RATE_DISCLAIMER.join("\n\n")}\n${bar}`;
+  return `Hey ${first},\n\nThanks for asking. Here's where my rates start.\n\n${disclaimer}\n\n${lines}${notes}\n\nJust reply to this email with what you're working on and we can figure out what fits.\n\nAiden\naidenurbine.com`;
 }
 
 export async function POST(req: Request) {

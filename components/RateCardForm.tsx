@@ -42,6 +42,13 @@ export default function RateCardForm() {
         <h2>Get the rate card</h2>
         <p>Monthly packages and one-off shoots. Tell me who you are and it lands in your inbox. I&apos;ll hang on to your email so I can follow up.</p>
       </div>
+      <div className="rc-warn">
+        <b>These are not fixed rates.</b>
+        <p>
+          Every project is different, so pricing depends on scope, usage, exclusivity and travel. Requesting the card
+          doesn&apos;t mean you&apos;re approved to work with me. I only take on brands that fit.
+        </p>
+      </div>
       <form className="ct-form rc-form" onSubmit={onSubmit}>
         <label>
           <span>Name</span>

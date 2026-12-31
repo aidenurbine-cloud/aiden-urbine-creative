@@ -739,6 +739,9 @@ a:hover { color: var(--rust); }
 .rc { margin-top: 48px; padding: clamp(20px, 3vw, 36px); background: var(--ink); color: var(--paper); }
 .rc-head h2 { margin: 0 0 6px; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1; }
 .rc-head p { margin: 0; color: rgba(255, 255, 255, 0.7); max-width: 46ch; }
+.rc-warn { margin-top: 24px; padding: 18px 20px; border: 2px solid var(--paper); }
+.rc-warn b { display: block; font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 700; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1.1; }
+.rc-warn p { margin: 8px 0 0; color: rgba(255, 255, 255, 0.8); max-width: 60ch; }
 .rc-form { margin-top: 28px; border-top-color: rgba(255, 255, 255, 0.3); }
 .rc-form label > span { color: rgba(255, 255, 255, 0.6); }
 .rc-form input, .rc-form select, .rc-form textarea { color: var(--paper); border-bottom-color: rgba(255, 255, 255, 0.5); }

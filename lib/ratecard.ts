@@ -14,9 +14,14 @@ export const RATES: Rate[] = [
   { name: "Video production day", what: "Short films, YouTube integrations, drone and FPV", price: "From $2,500, edit included" },
 ];
 
-// extra lines under the prices, on the page and in the email.
-export const RATE_NOTES: string[] = [
-  "These are starting prices. Paid usage, exclusivity and travel get quoted per project.",
+// the big disclaimer at the top of the emailed card. shown in short form on the page too.
+export const RATE_DISCLAIMER = [
+  "HEADS UP: THESE ARE NOT FIXED RATES.",
+  "Every project is different. Final pricing depends on the scope, paid usage, exclusivity and travel, so treat these as a starting point, not a quote.",
+  "Getting this rate card also doesn't mean we're booked or that I've said yes to working together. I only take on brands that fit what I do, and I'll let you know if it's a match.",
 ];
+
+// extra lines under the prices in the email. optional.
+export const RATE_NOTES: string[] = [];
 
 export const rateCardReady = () => RATES.every((r) => r.price.trim().length > 0);
