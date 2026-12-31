@@ -25,7 +25,7 @@ export default function About() {
           </p>
           <p>
             I&apos;ve spent the last three years in Missoula, MT as a full time content creator for Montana Knife
-            Company, as well as a freelance creative working for brands like Rough Country, LaCrosse Footwear,
+            Company, as well as a freelance creative working for brands like The Common Uniform, Rough Country, LaCrosse Footwear,
             Turtlebox Audio, and more.
           </p>
           <p>

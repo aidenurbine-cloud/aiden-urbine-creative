@@ -34,6 +34,7 @@ const EXPERIENCE: { when: string; role: string; org: string; where: string; href
     org: "Freelance",
     where: "The West",
     points: [
+      "Monthly content partner for The Common Uniform.",
       "Brand ambassador and content for Rough Country.",
       "Full launch content package for Marin Moto Ranch, a startup out of Marin County.",
       "Product photo for Badfish SUP's river surf and SUP line on the Arkansas River.",

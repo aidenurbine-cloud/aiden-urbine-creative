@@ -46,7 +46,7 @@ export const COUNTRIES: [string, number][] = [
 ];
 export const CITIES = ["Missoula", "Bozeman", "Los Angeles", "New York", "Denver", "Phoenix", "Boise"];
 
-export const BRANDS = ["Montana Knife Co.", "Rough Country", "Immersion Research", "Badfish SUP", "Marin Moto Ranch", "LaCrosse Footwear", "Turtlebox Audio"];
+export const BRANDS = ["The Common Uniform", "Montana Knife Co.", "Rough Country", "Immersion Research", "Badfish SUP", "Marin Moto Ranch", "LaCrosse Footwear", "Turtlebox Audio"];
 
 export const MAKES: [string, string][] = [
   ["Monthly content", "Reels on my feed, UGC, story sets and photos, every month"],
