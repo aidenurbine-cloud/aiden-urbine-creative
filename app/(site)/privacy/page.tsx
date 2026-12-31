@@ -5,7 +5,7 @@ export const metadata = {
   description: "Privacy policy for aidenurbine.com.",
 };
 
-const UPDATED = "October 21, 2026";
+const UPDATED = "December 31, 2026";
 
 export default function Privacy() {
   return (
@@ -29,13 +29,31 @@ export default function Privacy() {
         .
       </p>
 
-      <h2>If you contact me</h2>
+      <h2>Forms on this site</h2>
       <p>
-        The contact form doesn&apos;t send anything to a server. It opens your own email app with the message filled in,
-        and nothing is saved until you hit send. When you email me, I get your name, email address and whatever you
-        write. I only use that to reply to you and to work with you on a project. I don&apos;t sell it, share it, or add
-        you to a mailing list.
+        The contact form, the rate card request form and the email signup send what you type through Resend, an email
+        service, so it reaches me. Resend stores those messages and your email address on my behalf. Their privacy
+        policy is at{" "}
+        <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
+          resend.com/legal/privacy-policy
+        </a>
+        .
       </p>
+      <p>
+        <b>Contact form:</b> I get your name, email, brand and whatever you write. I use it to reply and to work with
+        you on a project.
+      </p>
+      <p>
+        <b>Rate card requests:</b> I get your name, brand, work email and what you&apos;re after. I email you the rate
+        card and keep your details in my contacts so I can follow up about working together. I don&apos;t add you to
+        my updates list unless you sign up for it yourself. If you&apos;d rather not hear from me, reply and say so and
+        I&apos;ll stop.
+      </p>
+      <p>
+        <b>Email signup:</b> I keep your email to send the occasional update when I drop a new film, preset or trip.
+        Every one of those emails has an unsubscribe link.
+      </p>
+      <p>I don&apos;t sell or share any of this with anyone else.</p>
 
       <h2>Presets and checkout</h2>
       <p>
@@ -63,7 +81,7 @@ export default function Privacy() {
 
       <h2>Your info</h2>
       <p>
-        You can ask me what I have from you, or ask me to delete it, any time. Just email{" "}
+        You can ask me what I have from you, or ask me to delete it, or take you off any list, any time. Just email{" "}
         <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
       </p>
 
