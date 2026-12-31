@@ -39,7 +39,7 @@ export default function RateCardForm() {
     <section className="rc" id="rates">
       <div className="rc-head">
         <h2>Get the rate card</h2>
-        <p>Monthly packages and one-off shoots. Tell me who you are and it lands in your inbox.</p>
+        <p>Monthly packages and one-off shoots. Tell me who you are and it lands in your inbox. I&apos;ll hang on to your email so I can follow up.</p>
       </div>
       <form className="ct-form rc-form" onSubmit={onSubmit}>
         <label>
