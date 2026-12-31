@@ -18,9 +18,6 @@ export default function Home() {
     <div className="home">
       <h1 className="sr-only">Aiden Urbine, photo and video.</h1>
 
-      <div className="bname" aria-hidden="true">
-        <span className="fit">Aiden Urbine</span>
-      </div>
       <div className="bsub">
         <p>photographer, videographer, follower of dirt roads</p>
         <p className="hand">My truck is my homebase.</p>
