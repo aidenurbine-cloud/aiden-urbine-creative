@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { EMAIL } from "@/lib/projects";
 import { send, mailto } from "@/lib/send";
+import { RATES, RATE_NOTES } from "@/lib/ratecard";
 
 // brands ask for the rate card here. it emails them the card (once prices are filled in
 // in lib/ratecard.ts) and pings me either way.
@@ -38,8 +39,24 @@ export default function RateCardForm() {
     <section className="rc" id="rates">
       <div className="rc-head">
         <h2>Get the rate card</h2>
-        <p>Monthly packages and one-off shoots. Tell me who you are and it lands in your inbox.</p>
+        <p>Monthly packages and one-off shoots. Here&apos;s where things start. Tell me who you are and the full card lands in your inbox.</p>
       </div>
+      <ul className="rc-rates">
+        {RATES.map((r) => (
+          <li key={r.name}>
+            <div>
+              <b>{r.name}</b>
+              <span>{r.what}</span>
+            </div>
+            <em>{r.price}</em>
+          </li>
+        ))}
+      </ul>
+      {RATE_NOTES.map((n) => (
+        <p key={n} className="rc-note">
+          {n}
+        </p>
+      ))}
       <form className="ct-form rc-form" onSubmit={onSubmit}>
         <label>
           <span>Name</span>
@@ -55,11 +72,10 @@ export default function RateCardForm() {
         </label>
         <label className="full">
           <span>What are you after</span>
-          <select name="type" defaultValue="Monthly content">
-            <option>Monthly content</option>
-            <option>UGC for ads</option>
-            <option>Photo day</option>
-            <option>Video</option>
+          <select name="type" defaultValue={RATES[0].name}>
+            {RATES.map((r) => (
+              <option key={r.name}>{r.name}</option>
+            ))}
             <option>Not sure yet</option>
           </select>
         </label>

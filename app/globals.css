@@ -739,6 +739,13 @@ a:hover { color: var(--rust); }
 .rc { margin-top: 48px; padding: clamp(20px, 3vw, 36px); background: var(--ink); color: var(--paper); }
 .rc-head h2 { margin: 0 0 6px; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1; }
 .rc-head p { margin: 0; color: rgba(255, 255, 255, 0.7); max-width: 46ch; }
+.rc-rates { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.3); }
+.rc-rates li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+.rc-rates b { display: block; font-weight: 600; }
+.rc-rates span { display: block; margin-top: 2px; font-size: 0.9rem; color: rgba(255, 255, 255, 0.6); }
+.rc-rates em { font-style: normal; font-weight: 600; text-align: right; white-space: nowrap; }
+.rc-note { margin: 12px 0 0; font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); }
+@media (max-width: 560px) { .rc-rates li { flex-direction: column; gap: 4px; } .rc-rates em { text-align: left; white-space: normal; } }
 .rc-form { margin-top: 28px; border-top-color: rgba(255, 255, 255, 0.3); }
 .rc-form label > span { color: rgba(255, 255, 255, 0.6); }
 .rc-form input, .rc-form select, .rc-form textarea { color: var(--paper); border-bottom-color: rgba(255, 255, 255, 0.5); }

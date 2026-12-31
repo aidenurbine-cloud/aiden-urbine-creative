@@ -1,18 +1,21 @@
-// the rate card brands get when they ask for it on the media kit page.
-// fill in each price (like "$1,200 / month"). until every price is filled in,
-// requests still reach you, but the brand isn't sent anything automatically,
-// so you can reply yourself.
+// the rate card. "price" is what shows on the media kit page and in the email brands get
+// when they ask for it. these are starting prices: usage rights, exclusivity and travel
+// get quoted per project.
 
 export type Rate = { name: string; what: string; price: string };
 
 export const RATES: Rate[] = [
-  { name: "Monthly content", what: "Reels on my feed, UGC, story sets and photos, every month", price: "" },
-  { name: "UGC for ads", what: "Raw and edited cuts, with paid usage if you need it", price: "" },
-  { name: "Photo day", what: "Product in the field, lifestyle and action", price: "" },
-  { name: "Video", what: "Short films, YouTube integrations, drone and FPV", price: "" },
+  { name: "Monthly partner", what: "Reels on my feed, UGC, story sets and photos, every month", price: "From $1,200 / month" },
+  { name: "Integrated reel", what: "One reel on my Instagram and Facebook, your product in it", price: "$600" },
+  { name: "UGC video", what: "Raw and edited cut for your ads", price: "$350, or 3 for $900" },
+  { name: "Story set", what: "A set of Instagram stories with your link", price: "$200" },
+  { name: "Photo day", what: "Product in the field, lifestyle and action", price: "$1,500, half day $850" },
+  { name: "Video production day", what: "Short films, YouTube integrations, drone and FPV", price: "From $2,500, edit included" },
 ];
 
-// extra lines at the bottom of the rate card email (usage, travel, turnaround). optional.
-export const RATE_NOTES: string[] = [];
+// extra lines under the prices, on the page and in the email.
+export const RATE_NOTES: string[] = [
+  "These are starting prices. Paid usage, exclusivity and travel get quoted per project.",
+];
 
 export const rateCardReady = () => RATES.every((r) => r.price.trim().length > 0);
