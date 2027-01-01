@@ -5,6 +5,6 @@
 export const COMMON_UNIFORM = {
   name: "Common Uniform",
   pitch: "My apparel partner. 10% off with my link.",
-  LINK: "",
-  CODE: "",
+  LINK: "https://commonuniform.com/AIDEN10",
+  CODE: "AIDEN10",
 };
