@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { EMAIL, INSTAGRAM } from "@/lib/projects";
 import { FIELD_GRADES_1 } from "@/lib/shop";
+import { COMMON_UNIFORM as CU } from "@/lib/affiliate";
 
 export const metadata: Metadata = {
   title: "Links",
@@ -22,12 +23,28 @@ const LINKS: { label: string; href: string; external?: boolean }[] = [
 
 export default function Links() {
   const p = FIELD_GRADES_1;
+  // live site only shows the Common Uniform spot once the real link is in lib/affiliate.ts
+  const showCU = !!CU.LINK || process.env.VERCEL_ENV !== "production";
   return (
     <main className="lt">
       <header className="lt-head">
         <Link href="/" className="lt-name">Aiden Urbine</Link>
         <p className="lt-role">photographer, videographer, follower of dirt roads</p>
       </header>
+
+      {showCU && (
+        <a href={CU.LINK || "#"} className="lt-cu" target="_blank" rel="noopener sponsored">
+          <span className="lt-cu-tag">Shop my partner</span>
+          <strong>{CU.name}</strong>
+          <span className="lt-cu-pitch">{CU.pitch}</span>
+          {CU.CODE && (
+            <span className="lt-cu-code">
+              Code <b>{CU.CODE}</b>
+            </span>
+          )}
+          <span className="lt-cu-btn">{CU.LINK ? "Shop 10% off" : "Link coming"}</span>
+        </a>
+      )}
 
       <Link href="/presets" className="lt-feature">
         <Image src={p.art.banner} alt={p.name} width={2560} height={1440} sizes="(max-width: 520px) 100vw, 480px" priority />

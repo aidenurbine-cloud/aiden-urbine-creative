@@ -406,6 +406,14 @@ a:hover { color: var(--rust); }
 .lt-head { text-align: center; margin-bottom: 28px; }
 .lt-name { font-family: var(--display); font-size: 2.6rem; line-height: 0.95; }
 .lt-role { margin: 10px auto 0; color: var(--muted); font-size: 1rem; max-width: 18em; }
+.lt-cu { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 14px; padding: 28px 20px 22px; border-radius: 14px; background: var(--ink); color: var(--paper); text-align: center; transition: transform 0.2s; }
+.lt-cu:hover { color: var(--paper); transform: translateY(-2px); }
+.lt-cu-tag { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+.lt-cu strong { font-family: var(--display); font-weight: 400; font-size: 2.4rem; line-height: 0.95; }
+.lt-cu-pitch { max-width: 22em; opacity: 0.85; }
+.lt-cu-code { font-size: 0.95rem; }
+.lt-cu-code b { padding: 2px 8px; border: 1px dashed currentColor; border-radius: 6px; letter-spacing: 0.06em; }
+.lt-cu-btn { margin-top: 8px; width: 100%; padding: 16px; border-radius: 10px; background: var(--rust); color: #fff; font-weight: 600; font-size: 1.1rem; }
 .lt-feature { display: block; margin-bottom: 14px; border-radius: 14px; overflow: hidden; background: var(--paper-2); color: var(--ink); transition: transform 0.2s; }
 .lt-feature img { display: block; width: 100%; height: auto; }
 .lt-feature-text { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; }
