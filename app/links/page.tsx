@@ -38,13 +38,13 @@ export default function Links() {
             <Image src={CU.PHOTO} alt={`Aiden in ${CU.name}`} width={1200} height={1500} className="lt-cu-photo" sizes="(max-width: 520px) 100vw, 480px" priority />
           )}
           <Image src="/images/brands/common-uniform.png" alt={CU.name} width={1358} height={499} className="lt-cu-logo" priority />
-          <span className="lt-cu-line">{CU.line}</span>
+          {CU.line && <span className="lt-cu-line">{CU.line}</span>}
           {CU.CODE && (
             <span className="lt-cu-code">
-              code {CU.CODE} gets you 10% off
+              code {CU.CODE} for 10% off
             </span>
           )}
-          <span className="lt-cu-more">{CU.LINK ? "Check them out" : "Link coming"}</span>
+          <span className="lt-cu-more">{CU.LINK ? "commonuniform.com" : "Link coming"}</span>
         </a>
       )}
 
