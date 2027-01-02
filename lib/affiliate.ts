@@ -4,7 +4,10 @@
 // preview builds, never on the live site.
 export const COMMON_UNIFORM = {
   name: "Common Uniform",
-  pitch: "My apparel partner. 10% off with my link.",
+  // one line in my own words, shown handwritten under the logo
+  line: "A brand I actually love.",
+  // optional: a photo of me in their stuff, like "/images/brands/cu-aiden.jpg"
+  PHOTO: "",
   LINK: "https://commonuniform.com/AIDEN10",
   CODE: "AIDEN10",
 };
