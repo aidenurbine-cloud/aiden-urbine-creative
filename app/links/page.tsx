@@ -35,7 +35,7 @@ export default function Links() {
       {showCU && (
         <a href={CU.LINK || "#"} className="lt-cu" target="_blank" rel="noopener sponsored">
           <span className="lt-cu-tag">Shop my partner</span>
-          <strong>{CU.name}</strong>
+          <Image src="/images/brands/common-uniform.png" alt={CU.name} width={1358} height={499} className="lt-cu-logo" priority />
           <span className="lt-cu-pitch">{CU.pitch}</span>
           {CU.CODE && (
             <span className="lt-cu-code">
